@@ -1,0 +1,20 @@
+[package]
+name = "noire_core"
+version = "5.1.0"
+edition = "2021"
+description = "NOIRE v5.1 two-speed closed-loop latency governor (pure Rust, zero dependencies)"
+license = "MIT"
+build = "build.rs"
+
+# INVARIANT: this table must stay empty. NOIRE is zero-dependency by design.
+[dependencies]
+
+[lib]
+name = "noire_core"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind" # ETW/PDH callbacks use catch_unwind; do NOT switch to abort.
